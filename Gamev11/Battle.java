@@ -33,7 +33,7 @@ public class Battle {
 			} else {
 				terrainStatus = "☀ Heat triggers in " + terrain.getTurnsUntilTrigger(turnsTaken) + " turn(s)";
 			}
-			System.out.println("Your ♥ HP: " + player.getHealthpoint() + "/" + player.getMaxHealthpoint() + "  |  🎲 Rerolls: " + player.getReroll() + "  |  ⚔ Bonus Damage: +" + player.getTotalBonusDamage() + "  |  🔥 Win Streak: " + player.getHandWinStreak() + "  |  " + terrainStatus);
+			System.out.println("Your ♥ HP: " + player.getHealthpoint() + "/" + player.getMaxHealthpoint() + "  |  🎲 Rerolls: " + player.getRerolls() + "  |  ⚔ Bonus Damage: +" + player.getTotalBonusDamage() + "  |  🔥 Win Streak: " + player.getHandWinStreak() + "  |  " + terrainStatus);
 			System.out.println();
 			System.out.println("1. ⊕ Draw");
 			System.out.println("2. ▣ Inventory (" + player.getInventory().size() + ")");
@@ -284,7 +284,7 @@ public class Battle {
 		}
 		int damage = Math.max(0, terrain.getDamage() - player.getArtifactHeatReduction());
 		if (damage == 0) {
-			System.out.println("[Desert Cloak] Heat fully blocked!");
+			System.out.println("[Heat Guard] Heat fully blocked!");
 			return;
 		}
 		if (player.getArtifactHeatReduction() > 0) {

@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class Player extends Entity {
 
     private int gold;
-    private int reroll;
+    private int rerolls;
     private int bonusRerolls;
     private int arc;
     private int enemiesDefeated;
@@ -28,7 +28,7 @@ public class Player extends Entity {
     public Player(String name) {
         super(name, 150, 4, 0);
         this.gold = 15;
-        this.reroll = 3;
+        this.rerolls = 3;
         this.bonusRerolls = 0;
         this.arc = 1;
         this.enemiesDefeated = 0;
@@ -37,12 +37,12 @@ public class Player extends Entity {
         this.id = generateId();
     }
 
-    public int getReroll() {
-        return reroll;
+    public int getRerolls() {
+        return rerolls;
     }
 
     public void setReroll(int reroll) {
-        this.reroll = reroll;
+        this.rerolls = reroll;
     }
 
     public int getBonusRerolls() {
@@ -84,7 +84,7 @@ public class Player extends Entity {
     public void addBonusRerolls(int amount) {
         if (amount > 0) {
             this.bonusRerolls += amount;
-            this.reroll += amount;
+            this.rerolls += amount;
         }
     }
 
@@ -288,10 +288,10 @@ public class Player extends Entity {
             }
 
             if (line.equalsIgnoreCase("r")) {
-                if (reroll > 0) {
+                if (rerolls > 0) {
                     super.rerollHand();
-                    reroll--;
-                    System.out.println("\n- - " + getReroll() + " reroll(s) left!  - - ");
+                    rerolls--;
+                    System.out.println("\n- - " + getRerolls() + " reroll(s) left!  - - ");
                     viewHand();
                 } else {
                     System.out.println("\n!--No more rerolls left--!\n");

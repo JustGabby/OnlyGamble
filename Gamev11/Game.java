@@ -94,7 +94,7 @@ public class Game {
             System.out.println("1. ⚔ Next Battle");
             System.out.println("2. ◆ Shop");
             System.out.println("3. ✦ Wish Altar");
-            System.out.println("4. ♨ Campfire" + (campfireAvailable ? "" : (player.getEnemiesDefeated() % 3 == 0 ? " (used)" : " (locked)")));
+            System.out.println("4. ♨ Campfire" + (campfireAvailable ? "" : (player.getEnemiesDefeated() > 0 && player.getEnemiesDefeated() % 3 == 0 ? " (used)" : " (locked)")));
             System.out.println("5. 📦 Open Chest" + (chestAvailable ? "" : " (empty)"));
             System.out.println("6. 🂠 View Deck");
             System.out.println("7. ❖ View Artifacts");

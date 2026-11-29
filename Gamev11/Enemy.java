@@ -9,7 +9,7 @@ public class Enemy extends Entity {
 
     private static final int MAX_SUBSET_CARDS = 5;
     private int level;
-    private EnemyBehaviour behaviour;
+    private EnemyBehavior behavior;
 
     public Enemy(String name, int healthpoint, int cardSlot, int level) {
         this(name, healthpoint, cardSlot, level, 0);
@@ -22,7 +22,7 @@ public class Enemy extends Entity {
     public Enemy(String name, int healthpoint, int cardSlot, int level, int bonusDamage, Deck customDeck) {
         super(name, healthpoint, cardSlot, bonusDamage, customDeck);
         this.level = level;
-        this.behaviour = EnemyBehaviour.forLevel(level);
+        this.behavior = EnemyBehavior.forLevel(level);
     }
 
     public int getLevel() {
@@ -31,7 +31,7 @@ public class Enemy extends Entity {
 
     @Override
     public void playShowdownHand(Scanner sc) {
-        behaviour.playShowdownHand(this, sc);
+        behavior.playShowdownHand(this, sc);
     }
 
     void pickRandom() {
@@ -122,12 +122,12 @@ public class Enemy extends Entity {
 
     private void enemyBlackjackActionPhase() {
         int currentVal = calculateHandValue(getShowdownHand());
-        int hitThreshold = behaviour.getHitThreshold();
+        int hitThreshold = behavior.getHitThreshold();
         if (currentVal >= hitThreshold) {
             return;
         }
 
-        double doubleDownChance = behaviour.getDoubleDownChance();
+        double doubleDownChance = behavior.getDoubleDownChance();
         if (currentVal >= 9 && currentVal <= 11 && Rng.nextDouble() < doubleDownChance) {
             setDoubledDown(true);
             System.out.println("\n" + getName() + " DOUBLES DOWN!");
@@ -137,13 +137,13 @@ public class Enemy extends Entity {
             return;
         }
 
-        double hitChance = behaviour.getHitChance();
+        double hitChance = behavior.getHitChance();
         if (Rng.nextDouble() < hitChance) {
             System.out.println("\n" + getName() + " draws from the deck!");
             if (drawCardToShowdown() != null) {
                 setDrewCard(true);
             }
-            if (behaviour.drawsTwice() && calculateHandValue(getShowdownHand()) < hitThreshold - 2) {
+            if (behavior.drawsTwice() && calculateHandValue(getShowdownHand()) < hitThreshold - 2) {
                 System.out.println(getName() + " draws another card!");
                 drawCardToShowdown();
             }
@@ -154,7 +154,7 @@ public class Enemy extends Entity {
         System.out.printf("%-18s %s%n", "Enemy:", getName());
         System.out.printf("%-18s %d/%d%n", "HP:", super.getHealthpoint(), super.getMaxHealthpoint());
         System.out.printf("%-18s %d%s%n", "Level:", getLevel(), (getBonusDamage() > 0 ? " | Bonus Damage: +" + getBonusDamage() : ""));
-        System.out.printf("%-18s %s | Deck: %s (%d cards)%n", "Archetype:", behaviour.getArchetypeName(), getDeck().getDeckName(), getDeck().size());
+        System.out.printf("%-18s %s | Deck: %s (%d cards)%n", "Archetype:", behavior.getArchetypeName(), getDeck().getDeckName(), getDeck().size());
     }
 
     public void enemyTurn() {

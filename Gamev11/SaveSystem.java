@@ -19,8 +19,8 @@ import java.util.StringJoiner;
 
 public final class SaveSystem {
 
-    private static final String FILE_NAME = "parakayrene-v09-save.properties";
-    private static final String MAGIC = "ParaKayRene";
+    private static final String FILE_NAME = "jacklore-v11-save.properties";
+    private static final String MAGIC = "Jacklore";
     private static final int VERSION = 2;
 
     private SaveSystem() {
@@ -182,7 +182,7 @@ public final class SaveSystem {
         data.setProperty("player.maxHealthpoint", String.valueOf(player.getMaxHealthpoint()));
         data.setProperty("player.healthpoint", String.valueOf(player.getHealthpoint()));
         data.setProperty("player.gold", String.valueOf(player.getGold()));
-        data.setProperty("player.reroll", String.valueOf(player.getReroll()));
+        data.setProperty("player.reroll", String.valueOf(player.getRerolls()));
         data.setProperty("player.bonusRerolls", String.valueOf(player.getBonusRerolls()));
         data.setProperty("player.arc", String.valueOf(player.getArc()));
         data.setProperty("player.enemiesDefeated", String.valueOf(player.getEnemiesDefeated()));
@@ -344,7 +344,7 @@ public final class SaveSystem {
 
     private static void validate(Properties data) throws SaveException {
         if (!MAGIC.equals(required(data, "save.magic"))) {
-            throw new SaveException("Not a ParaKayRene save file");
+            throw new SaveException("Not a Jacklore save file");
         }
         int version = intValue(data, "save.version", 1, VERSION);
         if (version != VERSION) {
@@ -372,7 +372,7 @@ public final class SaveSystem {
         Path target = Paths.get(FILE_NAME);
         Path temp = Paths.get(FILE_NAME + ".tmp");
         try (OutputStream out = Files.newOutputStream(temp)) {
-            data.store(out, "ParaKayRene checkpoint");
+            data.store(out, "Jacklore checkpoint");
         }
         try {
             Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);

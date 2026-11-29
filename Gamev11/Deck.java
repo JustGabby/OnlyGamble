@@ -235,31 +235,25 @@ public class Deck {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Before sorting:");
+                    System.out.println("\nBefore sorting:");
                     printDeckList(displayList);
                     displayList.sort(Comparator.comparing(Card::getRank).thenComparing(Card::getSuit));
                     sortMode = "Rank";
-                    System.out.println("After sorting by Rank:");
-                    printDeckList(displayList);
                     break;
                 case 2:
-                    System.out.println("Before sorting:");
+                    System.out.println("\nBefore sorting:");
                     printDeckList(displayList);
                     displayList.sort(Comparator.comparing(Card::getSuit).thenComparing(Card::getRank));
                     sortMode = "Suit";
-                    System.out.println("After sorting by Suit:");
-                    printDeckList(displayList);
                     break;
                 case 3:
-                    System.out.println("Before sorting:");
+                    System.out.println("\nBefore sorting:");
                     printDeckList(displayList);
                     displayList.sort(Comparator.comparing((Card c) -> !c.hasSigil())
                             .thenComparing(c -> c.hasSigil() ? c.getSigil().getDisplayName() : "")
                             .thenComparing(Card::getRank)
                             .thenComparing(Card::getSuit));
                     sortMode = "Sigil";
-                    System.out.println("After sorting by Sigil:");
-                    printDeckList(displayList);
                     break;
                 case 0:
                     return;

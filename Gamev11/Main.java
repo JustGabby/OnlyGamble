@@ -93,6 +93,7 @@ public class Main {
 		System.out.println("> Terrain: Desert/Volcano deal heat; Swamp boosts Fortified; Forest boosts enemy damage; Ruins grants win gold.");
 		System.out.println();
 		System.out.println("Developed by OnlyGamble... . .  .    .");
+		System.out.println("Version 11");
 		System.out.println("----- -  -  -  -  -   -   -   -    -      -         -");
 	}
 }

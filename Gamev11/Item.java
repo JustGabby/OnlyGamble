@@ -66,8 +66,8 @@ public enum Item {
                 System.out.println("Used Whetstone! Bonus damage is now +" + player.getTotalBonusDamage() + " for this battle.");
                 break;
             case LOADED_DIE:
-                player.setReroll(player.getReroll() + 2);
-                System.out.println("Used Loaded Die! Rerolls: " + player.getReroll() + " for this battle.");
+                player.setReroll(player.getRerolls() + 2);
+                System.out.println("Used Loaded Die! Rerolls: " + player.getRerolls() + " for this battle.");
                 break;
             case VITALITY_CHARM:
                 int hpBefore = player.getHealthpoint();
@@ -109,9 +109,9 @@ public enum Item {
                 System.out.println("Used Rusted Blade! Bonus damage is now +" + player.getTotalBonusDamage() + " for this battle.");
                 break;
             case SMOKE_BOMB:
-                player.setReroll(player.getReroll() + 1);
+                player.setReroll(player.getRerolls() + 1);
                 player.addTempDamageReduction(1);
-                System.out.println("Used Smoke Bomb! Rerolls: " + player.getReroll() + " and gained -1 damage taken for this battle.");
+                System.out.println("Used Smoke Bomb! Rerolls: " + player.getRerolls() + " and gained -1 damage taken for this battle.");
                 break;
             case LUCKY_FIVE:
                 player.getHand().add(new Card(Rank.FIVE, Suit.HEARTS, null, true));
@@ -135,8 +135,8 @@ public enum Item {
                 System.out.println("Used Sharpening Oil! Bonus damage is now +" + player.getTotalBonusDamage() + " for this battle.");
                 break;
             case GAMBLERS_DECK:
-                player.setReroll(player.getReroll() + 4);
-                System.out.println("Used Gambler's Deck! Rerolls: " + player.getReroll() + " for this battle.");
+                player.setReroll(player.getRerolls() + 4);
+                System.out.println("Used Gambler's Deck! Rerolls: " + player.getRerolls() + " for this battle.");
                 break;
             case IRON_SKIN_ELIXIR:
                 player.addTempDamageReduction(5);
@@ -158,8 +158,8 @@ public enum Item {
                 break;
             case MIDAS_CHALICE:
                 player.addTempGoldBonus(0.50);
-                player.setReroll(player.getReroll() + 2);
-                System.out.printf("Used Midas Chalice! Victory gold multiplier is now x%.2f and Rerolls: %d for this battle.%n", player.getTotalGoldMultiplier(), player.getReroll());
+                player.setReroll(player.getRerolls() + 2);
+                System.out.printf("Used Midas Chalice! Victory gold multiplier is now x%.2f and Rerolls: %d for this battle.%n", player.getTotalGoldMultiplier(), player.getRerolls());
                 break;
         }
     }

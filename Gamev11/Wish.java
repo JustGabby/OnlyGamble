@@ -47,7 +47,7 @@ public class Wish {
             System.out.println("\n - - - -   " + bundle.getName().toUpperCase() + "  - - - -");
             System.out.println("Your Gold: " + player.getGold() + "G");
             System.out.println("\n1. 1x pull (" + singleCost + "G)");
-            System.out.println("2. 10x pull (" + tenPullCost + "G) !! 75% OFF !!");
+            System.out.println("2. 10x pull (" + tenPullCost + "G) !! 25% OFF !!");
             System.out.println("3. ↩ Back");
 
             int pullChoice = Input.readInt(sc, "Choice: ");
