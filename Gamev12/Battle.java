@@ -33,7 +33,10 @@ public class Battle {
 			} else {
 				terrainStatus = "☀ Heat triggers in " + terrain.getTurnsUntilTrigger(turnsTaken) + " turn(s)";
 			}
-			System.out.println("Your ♥ HP: " + player.getHealthpoint() + "/" + player.getMaxHealthpoint() + "  |  🎲 Rerolls: " + player.getRerolls() + "  |  ⚔ Bonus Damage: +" + player.getTotalBonusDamage() + "  |  🔥 Win Streak: " + player.getHandWinStreak() + "  |  " + terrainStatus);
+			System.out.println(
+					"Your ♥ HP: " + player.getHealthpoint() + "/" + player.getMaxHealthpoint() + "  |  🎲 Rerolls: "
+							+ player.getRerolls() + "  |  ⚔ Bonus Damage: +" + player.getTotalBonusDamage()
+							+ "  |  🔥 Win Streak: " + player.getHandWinStreak() + "  |  " + terrainStatus);
 			System.out.println();
 			System.out.println("1. ⊕ Draw");
 			System.out.println("2. ▣ Inventory (" + player.getInventory().size() + ")");
@@ -91,7 +94,8 @@ public class Battle {
 		}
 		ArrayList<String> labels = new ArrayList<>();
 		for (Item item : items) {
-			labels.add("[" + item.getRarity().getDisplayName() + "] " + item.getItemName() + " - " + item.getDescription());
+			labels.add("[" + item.getRarity().getDisplayName() + "] " + item.getItemName() + " - "
+					+ item.getDescription());
 		}
 		int idx = Input.pickOption(sc, "INVENTORY", "Select an item to use (lasts this battle):", labels, "Back");
 		if (idx >= 0) {
@@ -136,12 +140,9 @@ public class Battle {
 	}
 
 	private void applyRoundDamage(Entity winner, Entity loser, int winnerPoint, int loserPoint, boolean loserBusted) {
-		int baseTotal = loserBusted
-				? winner.calculateBustDamage(winnerPoint)
+		int baseTotal = loserBusted ? winner.calculateBustDamage(winnerPoint)
 				: winner.calculateTotalDamage(winnerPoint, loserPoint);
-		int bonus = loserBusted
-				? Math.min(winnerPoint, 6)
-				: Math.max(0, winnerPoint - loserPoint);
+		int bonus = loserBusted ? Math.min(winnerPoint, 6) : Math.max(0, winnerPoint - loserPoint);
 		int activeBonusDamage = (winner == player) ? player.getTotalBonusDamage() : winner.getBonusDamage();
 
 		int sharpBonus = 0;
@@ -201,8 +202,7 @@ public class Battle {
 			player.resetHandWinStreak();
 		}
 
-		String outcome = loserBusted
-				? (loser == player ? "You busted!\n" : loser.getName() + " busted!\n")
+		String outcome = loserBusted ? (loser == player ? "You busted!\n" : loser.getName() + " busted!\n")
 				: (winner == player ? "+ + HAND WON! + +\n" : "- - HAND LOST! - -\n");
 		String verb = (winner == player) ? "Dealt " : "Took ";
 		String bonusType = loserBusted ? " bust bonus" : "";
@@ -225,13 +225,15 @@ public class Battle {
 			breakdown = "(" + breakdown + ") x 1.5 [Double Down]";
 		}
 		if (winner == player && player.getArtifactDamageMultiplier() > 1.0) {
-			breakdown = "(" + breakdown + ") x " + String.format("%.2f", player.getArtifactDamageMultiplier()) + " [Artifacts]";
+			breakdown = "(" + breakdown + ") x " + String.format("%.2f", player.getArtifactDamageMultiplier())
+					+ " [Artifacts]";
 		}
 		if (forestEnemyBonus > 0) {
 			breakdown += " + " + forestEnemyBonus + " Forest";
 		}
 		if (shieldReduction > 0) {
-			breakdown += " - " + shieldReduction + " Fortified" + (swampFortifiedBonus > 0 ? " (+" + swampFortifiedBonus + " Swamp)" : "");
+			breakdown += " - " + shieldReduction + " Fortified"
+					+ (swampFortifiedBonus > 0 ? " (+" + swampFortifiedBonus + " Swamp)" : "");
 		}
 		if (playerGuard > 0) {
 			breakdown += " - " + playerGuard + " Guard";
@@ -248,7 +250,8 @@ public class Battle {
 			int healAmount = Math.max(1, (int) Math.round(finalDamage * (vampiricPercent / 100.0)));
 			int beforeHp = winner.getHealthpoint();
 			winner.setHealthpoint(winner.getHealthpoint() + healAmount);
-			System.out.println("[Vampiric Sigil] " + winner.getName() + " healed " + (winner.getHealthpoint() - beforeHp) + " HP (" + vampiricPercent + "% of damage dealt)!");
+			System.out.println("[Vampiric Sigil] " + winner.getName() + " healed "
+					+ (winner.getHealthpoint() - beforeHp) + " HP (" + vampiricPercent + "% of damage dealt)!");
 		}
 		int ruinsGold = (terrain == Terrain.RUINS && winner == player) ? terrain.getGoldBonus() : 0;
 		int totalBonusGold = midasGold + doubleDownGoldBonus + ruinsGold;
@@ -265,7 +268,8 @@ public class Battle {
 			}
 		}
 		if (streakGold > 0) {
-			System.out.println("[Win Streak] Earned +" + streakGold + " bonus gold! (" + player.getHandWinStreak() + " in a row)");
+			System.out.println(
+					"[Win Streak] Earned +" + streakGold + " bonus gold! (" + player.getHandWinStreak() + " in a row)");
 		}
 		System.out.println(hpLabel + loser.getHealthpoint() + "/" + loser.getMaxHealthpoint());
 		System.out.println();
@@ -291,7 +295,8 @@ public class Battle {
 			System.out.println("[Desert Cloak] Heat reduced to " + damage + " damage.");
 		}
 		player.setHealthpoint(player.getHealthpoint() - damage);
-		System.out.println("[Heat] You took " + damage + " damage! HP: " + player.getHealthpoint() + "/" + player.getMaxHealthpoint());
+		System.out.println("[Heat] You took " + damage + " damage! HP: " + player.getHealthpoint() + "/"
+				+ player.getMaxHealthpoint());
 	}
 
 	private void displayShowdown(Entity entity) {
@@ -306,7 +311,8 @@ public class Battle {
 			}
 			int total = entity.calculateHandValue(entity.getShowdownHand());
 			HandPattern pattern = HandEvaluator.evaluate(entity.getShowdownHand());
-			String patternTag = pattern.hasBonus() ? " [" + pattern.getLabel() + " " + pattern.getMultiplier() + "x]" : "";
+			String patternTag = pattern.hasBonus() ? " [" + pattern.getLabel() + " " + pattern.getMultiplier() + "x]"
+					: "";
 
 			if (total > entity.getBustLimit()) {
 				System.out.println("Total Hand Value: " + total + " (BUST!)");
@@ -321,8 +327,7 @@ public class Battle {
 	private void showWinBanner() {
 		System.out.println("\n__   _____  _   _  __        _____  _   _ \n"
 				+ "\\ \\ / / _ \\| | | | \\ \\      / / _ \\| \\ | |\n"
-				+ " \\ V / | | | | | |  \\ \\ /\\ / / | | |  \\| |\n"
-				+ "  | || |_| | |_| |   \\ V  V /| |_| | |\\  |\n"
+				+ " \\ V / | | | | | |  \\ \\ /\\ / / | | |  \\| |\n" + "  | || |_| | |_| |   \\ V  V /| |_| | |\\  |\n"
 				+ "  |_| \\___/ \\___/     \\_/\\_/  \\___/|_| \\_|");
 	}
 

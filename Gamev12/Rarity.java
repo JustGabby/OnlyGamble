@@ -1,17 +1,17 @@
 package Gamev12;
 
 public enum Rarity {
-    COMMON("Common"),
-    RARE("Rare"),
-    LEGENDARY("Legendary");
+	COMMON("Common"), 
+	RARE("Rare"), 
+	LEGENDARY("Legendary");
 
-    private final String displayName;
+	private final String displayName;
 
-    Rarity(String displayName) {
-        this.displayName = displayName;
-    }
+	Rarity(String displayName) {
+		this.displayName = displayName;
+	}
 
-    public String getDisplayName() {
-        return displayName;
-    }
+	public String getDisplayName() {
+		return displayName;
+	}
 }

@@ -4,116 +4,116 @@ import java.util.Scanner;
 
 public abstract class EnemyBehavior {
 
-    public abstract String getArchetypeName();
+	public abstract String getArchetypeName();
 
-    public abstract void playShowdownHand(Enemy enemy, Scanner sc);
+	public abstract void playShowdownHand(Enemy enemy, Scanner sc);
 
-    public abstract double getDoubleDownChance();
+	public abstract double getDoubleDownChance();
 
-    public abstract int getHitThreshold();
+	public abstract int getHitThreshold();
 
-    public abstract double getHitChance();
+	public abstract double getHitChance();
 
-    public boolean drawsTwice() {
-        return false;
-    }
+	public boolean drawsTwice() {
+		return false;
+	}
 
-    public static EnemyBehavior forLevel(int level) {
-        if (level <= 1) {
-            return new RecklessBehavior();
-        }
-        if (level == 2) {
-            return new CautiousBehavior();
-        }
-        return new TacticalBehavior();
-    }
+	public static EnemyBehavior forLevel(int level) {
+		if (level <= 1) {
+			return new RecklessBehavior();
+		}
+		if (level == 2) {
+			return new CautiousBehavior();
+		}
+		return new TacticalBehavior();
+	}
 
-    public static class RecklessBehavior extends EnemyBehavior {
+	public static class RecklessBehavior extends EnemyBehavior {
 
-        @Override
-        public String getArchetypeName() {
-            return "Reckless";
-        }
+		@Override
+		public String getArchetypeName() {
+			return "Reckless";
+		}
 
-        @Override
-        public void playShowdownHand(Enemy enemy, Scanner sc) {
-            enemy.pickRandom();
-        }
+		@Override
+		public void playShowdownHand(Enemy enemy, Scanner sc) {
+			enemy.pickRandom();
+		}
 
-        @Override
-        public double getDoubleDownChance() {
-            return 0.25;
-        }
+		@Override
+		public double getDoubleDownChance() {
+			return 0.25;
+		}
 
-        @Override
-        public int getHitThreshold() {
-            return 12;
-        }
+		@Override
+		public int getHitThreshold() {
+			return 12;
+		}
 
-        @Override
-        public double getHitChance() {
-            return 0.50;
-        }
-    }
+		@Override
+		public double getHitChance() {
+			return 0.50;
+		}
+	}
 
-    public static class CautiousBehavior extends EnemyBehavior {
+	public static class CautiousBehavior extends EnemyBehavior {
 
-        @Override
-        public String getArchetypeName() {
-            return "Cautious";
-        }
+		@Override
+		public String getArchetypeName() {
+			return "Cautious";
+		}
 
-        @Override
-        public void playShowdownHand(Enemy enemy, Scanner sc) {
-            enemy.pickUnderTarget();
-        }
+		@Override
+		public void playShowdownHand(Enemy enemy, Scanner sc) {
+			enemy.pickUnderTarget();
+		}
 
-        @Override
-        public double getDoubleDownChance() {
-            return 0.45;
-        }
+		@Override
+		public double getDoubleDownChance() {
+			return 0.45;
+		}
 
-        @Override
-        public int getHitThreshold() {
-            return 14;
-        }
+		@Override
+		public int getHitThreshold() {
+			return 14;
+		}
 
-        @Override
-        public double getHitChance() {
-            return 0.80;
-        }
-    }
+		@Override
+		public double getHitChance() {
+			return 0.80;
+		}
+	}
 
-    public static class TacticalBehavior extends EnemyBehavior {
+	public static class TacticalBehavior extends EnemyBehavior {
 
-        @Override
-        public String getArchetypeName() {
-            return "Tactical";
-        }
+		@Override
+		public String getArchetypeName() {
+			return "Tactical";
+		}
 
-        @Override
-        public void playShowdownHand(Enemy enemy, Scanner sc) {
-            enemy.pickBestUntilBust();
-        }
+		@Override
+		public void playShowdownHand(Enemy enemy, Scanner sc) {
+			enemy.pickBestUntilBust();
+		}
 
-        @Override
-        public double getDoubleDownChance() {
-            return 0.65;
-        }
+		@Override
+		public double getDoubleDownChance() {
+			return 0.65;
+		}
 
-        @Override
-        public int getHitThreshold() {
-            return 15;
-        }
+		@Override
+		public int getHitThreshold() {
+			return 15;
+		}
 
-        @Override
-        public double getHitChance() {
-            return 1.0;
-        }
+		@Override
+		public double getHitChance() {
+			return 1.0;
+		}
 
-        @Override
-        public boolean drawsTwice() {
-            return true;
-        }
-    }
+		@Override
+		public boolean drawsTwice() {
+			return true;
+		}
+	}
 }

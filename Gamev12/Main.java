@@ -90,7 +90,8 @@ public class Main {
 		System.out.println("> Items are one-time consumables bought in the Shop or found in Chests.");
 		System.out.println("> Artifacts are permanent run-wide passives obtained at the Wish Altar.");
 		System.out.println("> Win battles to unlock a camp chest; win every 3rd battle to light a campfire.");
-		System.out.println("> Terrain: Desert/Volcano deal heat; Swamp boosts Fortified; Forest boosts enemy damage; Ruins grants win gold.");
+		System.out.println(
+				"> Terrain: Desert/Volcano deal heat; Swamp boosts Fortified; Forest boosts enemy damage; Ruins grants win gold.");
 		System.out.println();
 		System.out.println("Developed by OnlyGamble... . .  .    .");
 		System.out.println("Version 11");

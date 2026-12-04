@@ -15,7 +15,8 @@ public enum Terrain {
 	private final int enemyBonusDamage;
 	private final int goldBonus;
 
-	Terrain(String name, String description, int triggerInterval, int damage, int fortifiedBonus, int enemyBonusDamage, int goldBonus) {
+	Terrain(String name, String description, int triggerInterval, int damage, int fortifiedBonus, int enemyBonusDamage,
+			int goldBonus) {
 		this.name = name;
 		this.description = description;
 		this.triggerInterval = triggerInterval;
